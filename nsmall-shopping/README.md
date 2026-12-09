@@ -52,9 +52,9 @@ NS홈쇼핑(m.nsmall.com) 방송 편성표, 방송 상품 검색, 상품 가격�
 
 ### 설치
 
-```text
-/plugin install nsmall-shopping --marketplace nsshopping/nsshopping
-```
+Claude 플러그인 디렉터리(claude.ai/directory)에서 **NS홈쇼핑**을 찾아 설치합니다. Claude Code에서는 `/plugin`을 열고 Discover 탭에서 찾을 수 있습니다.
+
+설치할 프로그램은 없으며, 설치 후 `/mcp`에서 `nsmall` 서버가 연결됐는지 확인합니다.
 
 ### 사용 예
 
@@ -66,6 +66,7 @@ NS홈쇼핑(m.nsmall.com) 방송 편성표, 방송 상품 검색, 상품 가격�
 ### 데이터 출처와 한계
 
 - 편성표와 방송 상품은 NS홈쇼핑 공개 편성표 API(`mapi.nsmall.com`, 인증 불필요)의 실데이터입니다.
+- 조회 요청은 NS홈쇼핑이 운영하는 원격 서버(`https://ai-mcp.nsmall.com/mcp`)를 거쳐 편성표 API로 전달됩니다. 요청에는 날짜, 채널, 검색어만 들어가며, 결과는 서버 메모리에 1분간 캐시만 하고 저장하지 않습니다.
 - 일반 상품 전체 검색 API는 공개되어 있지 않아, 방송 상품이 아닌 상품은 `https://m.nsmall.com/search/{검색어}` 링크로 안내합니다.
 - N라이브는 편성 데이터가 없어 편성표 링크만 안내합니다.
 - 로그인, 주문, 결제, 배송 조회 기능은 없으며 개인정보를 수집하지 않습니다.
