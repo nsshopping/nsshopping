@@ -81,7 +81,7 @@ claude plugin validate /tmp/dir-preview --profile directory --strict
    | 질문 | 답변 |
    |---|---|
    | 개인정보 수집 | 없음. 로그인과 사용자 정보가 없고 공개 편성표 데이터만 조회합니다. |
-   | 다른 곳으로 전송 | 원격 MCP 서버(`ai-mcp.nsmall.com`, NS홈쇼핑 운영)가 `mapi.nsmall.com`(NS홈쇼핑 편성표 API)을 호출합니다. 요청에는 날짜, 채널, 검색어만 들어갑니다. |
+   | 다른 곳으로 전송 | 원격 MCP 서버(`https://ai-mcp.nsmall.com/mcp`, NS홈쇼핑 운영)가 `mapi.nsmall.com`(NS홈쇼핑 편성표 API)을 호출합니다. 요청에는 날짜, 채널, 검색어만 들어갑니다. |
    | 보관 | 저장하지 않습니다. 서버 메모리에 조회 결과를 1분간 캐시만 합니다. |
    | 미성년자 사용 | 미성년자 대상 서비스가 아닙니다. |
 
