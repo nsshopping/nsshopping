@@ -69,9 +69,13 @@ directory:end -->
 <!-- directory:start
 ### 설치
 
+Claude 플러그인 디렉터리(claude.ai/directory)에서 **NS홈쇼핑**을 찾아 설치합니다. Claude Code(2.1.275 이상)에서는 다음 명령으로 설치할 수도 있습니다.
+
 ```text
 /plugin install nsmall-shopping --marketplace nsshopping/nsshopping
 ```
+
+설치할 프로그램은 없으며, 설치 후 `/mcp`에서 `nsmall` 서버가 연결됐는지 확인합니다.
 
 directory:end -->
 ### 사용 예
@@ -84,6 +88,9 @@ directory:end -->
 ### 데이터 출처와 한계
 
 - 편성표와 방송 상품은 NS홈쇼핑 공개 편성표 API(`mapi.nsmall.com`, 인증 불필요)의 실데이터입니다.
+<!-- directory:start
+- 조회 요청은 NS홈쇼핑이 운영하는 원격 서버(`__MCP_URL__`)를 거쳐 편성표 API로 전달됩니다. 요청에는 날짜, 채널, 검색어만 들어가며, 결과는 서버 메모리에 1분간 캐시만 하고 저장하지 않습니다.
+directory:end -->
 - 일반 상품 전체 검색 API는 공개되어 있지 않아, 방송 상품이 아닌 상품은 `https://m.nsmall.com/search/{검색어}` 링크로 안내합니다.
 - N라이브는 편성 데이터가 없어 편성표 링크만 안내합니다.
 - 로그인, 주문, 결제, 배송 조회 기능은 없으며 개인정보를 수집하지 않습니다.

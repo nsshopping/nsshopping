@@ -52,7 +52,11 @@ NS홈쇼핑(m.nsmall.com) 방송 편성표, 방송 상품 검색, 상품 가격�
 
 ### 설치
 
-Claude 플러그인 디렉터리(claude.ai/directory)에서 **NS홈쇼핑**을 찾아 설치합니다. Claude Code에서는 `/plugin`을 열고 Discover 탭에서 찾을 수 있습니다.
+Claude 플러그인 디렉터리(claude.ai/directory)에서 **NS홈쇼핑**을 찾아 설치합니다. Claude Code(2.1.275 이상)에서는 다음 명령으로 설치할 수도 있습니다.
+
+```text
+/plugin install nsmall-shopping --marketplace nsshopping/nsshopping
+```
 
 설치할 프로그램은 없으며, 설치 후 `/mcp`에서 `nsmall` 서버가 연결됐는지 확인합니다.
 
