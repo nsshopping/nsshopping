@@ -5,7 +5,8 @@
  *
  * - 로컬 MCP 서버(server/) 삭제 → .mcp.json을 원격 HTTP 서버로 교체
  *   (Verified가 아닌 조직은 사용자 PC에서 실행되는 서버를 제출할 수 없음)
- * - plugin.json: network 등 디렉터리가 허용하지 않는 필드 삭제, 목록용 필드(icon, 정책 URL) 추가
+ * - plugin.json: network 등 디렉터리가 허용하지 않는 필드 삭제, 목록용 필드(privacyPolicyUrl) 추가
+ *   (아이콘은 main에 있는 .claude-plugin/icon.png를 그대로 사용)
  * - README.md: <!-- local:start/end --> 구간 삭제, <!-- directory:start ... directory:end --> 구간 표시
  * 설정은 같은 폴더의 listing.json에 있습니다.
  */

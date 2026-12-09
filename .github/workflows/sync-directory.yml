@@ -64,7 +64,8 @@ jobs:
             const errors = [];
             if (fs.existsSync("server")) errors.push("server/ 폴더가 남아 있음");
             if (j.network) errors.push("plugin.json에 network 필드가 남아 있음");
-            for (const k of ["icon","supportUrl","privacyPolicyUrl","termsOfServiceUrl","documentationUrl"]) if (!j[k]) errors.push("plugin.json에 " + k + " 없음");
+            if (!j.privacyPolicyUrl) errors.push("plugin.json에 privacyPolicyUrl 없음");
+            if (!fs.existsSync(".claude-plugin/icon.png")) errors.push(".claude-plugin/icon.png 없음");
             for (const [n, s] of Object.entries(m.mcpServers)) if (s.command || !/^https:\/\//.test(s.url || "")) errors.push("MCP 서버 " + n + "가 원격 https 서버가 아님");
             if (errors.length) { errors.forEach(e => console.log("::error::" + e)); process.exit(1); }
             console.log("directory 제출본 OK: version " + j.version + ", MCP " + Object.values(m.mcpServers).map(s => s.url).join(", "));

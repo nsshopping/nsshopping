@@ -17,7 +17,8 @@
 | MCP 서버 | 로컬: 사용자 PC에서 `server/index.mjs` 실행 | **원격**: `https://ai-mcp.nsmall.com/mcp` |
 | `server/` 폴더 | 있음 | 없음 |
 | `plugin.json`의 `network` | 없음 | 없음 |
-| 목록용 필드 (`icon`, 정책 URL 4개) | 없음 (Claude 앱이 모르는 키로 경고하기 때문) | 있음 |
+| 목록 아이콘 `.claude-plugin/icon.png` | 있음 | 있음 (`icon` 필드 없이 기본 위치 사용) |
+| `privacyPolicyUrl` | 없음 (Claude 앱이 모르는 키로 경고하기 때문) | 있음 (디렉터리가 인식하는 목록용 필드는 이것뿐이라 다른 URL 필드는 넣지 않음) |
 | README | 로컬 설치 안내 | 원격 서버 안내 |
 
 디렉터리 제출본 설정은 `.github/directory/listing.json`에 있습니다(원격 주소, 목록용 필드).
@@ -70,8 +71,8 @@ claude plugin validate /tmp/dir-preview --profile directory --strict
    | 목록 항목 | 값 |
    |---|---|
    | 이름 | NS홈쇼핑 (`displayName`) |
-   | 로고 | NS 로고 (`icon: ./logo.png`) |
-   | 제작 | NS홈쇼핑 (`author.name`) |
+   | 로고 | NS 로고 (`.claude-plugin/icon.png`) |
+   | 제작 | NS Shopping (`author.name`) |
    | 한 줄 소개 | NS홈쇼핑에서 제공하는 상품을 손쉽게 볼 수 있습니다. |
    | 상세설명 | README 맨 앞 문구 |
 
@@ -95,7 +96,7 @@ claude plugin validate /tmp/dir-preview --profile directory --strict
   - 공식 도메인 `nsmall.com` 소유 (연락 메일 `nsai@nsmall.com`이 같은 도메인)
   - GitHub 조직 `nsshopping` 소유
   - 공식 사이트 https://www.nsmall.com , https://m.nsmall.com
-- 게시자 이름(`author.name`)은 `NS홈쇼핑`입니다.
+- 게시자 이름(`author.name`)은 `NS Shopping`입니다. `NS홈쇼핑`으로 하면 이름 유사 거부 예정 항목이 두 배(5→10)로 늘어납니다.
 - 조직 인증(Verified)을 받으면 이 항목과 로컬 MCP 서버 제한이 함께 풀립니다.
 
 제출 한도: 조직당 24시간에 10건, 저장소 폴더 하나당 제출 1건.
