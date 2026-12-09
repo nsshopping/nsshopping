@@ -71,7 +71,7 @@ claude plugin validate /tmp/dir-preview --profile directory --strict
    |---|---|
    | 이름 | NS홈쇼핑 (`displayName`) |
    | 로고 | NS 로고 (`icon: ./logo.png`) |
-   | 제작 | NS Shopping (`author.name`) |
+   | 제작 | NS홈쇼핑 (`author.name`) |
    | 한 줄 소개 | NS홈쇼핑에서 제공하는 상품을 손쉽게 볼 수 있습니다. |
    | 상세설명 | README 맨 앞 문구 |
 
@@ -95,7 +95,7 @@ claude plugin validate /tmp/dir-preview --profile directory --strict
   - 공식 도메인 `nsmall.com` 소유 (연락 메일 `nsai@nsmall.com`이 같은 도메인)
   - GitHub 조직 `nsshopping` 소유
   - 공식 사이트 https://www.nsmall.com , https://m.nsmall.com
-- 게시자 이름은 GitHub 조직과 맞춰 `NS Shopping`으로 설정했습니다.
+- 게시자 이름(`author.name`)은 `NS홈쇼핑`입니다.
 - 조직 인증(Verified)을 받으면 이 항목과 로컬 MCP 서버 제한이 함께 풀립니다.
 
 제출 한도: 조직당 24시간에 10건, 저장소 폴더 하나당 제출 1건.
