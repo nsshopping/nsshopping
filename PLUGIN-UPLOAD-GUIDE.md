@@ -20,6 +20,7 @@
 | 목록 아이콘 `.claude-plugin/icon.png` | 있음 | 있음 (`icon` 필드 없이 기본 위치 사용) |
 | `privacyPolicyUrl` | 없음 (Claude 앱이 모르는 키로 경고하기 때문) | 있음 (디렉터리가 인식하는 목록용 필드는 이것뿐이라 다른 URL 필드는 넣지 않음) |
 | README | 로컬 설치 안내 | 원격 서버 안내 |
+| 스킬, 커맨드 | 로컬 서버 도구(`get_broadcast_schedule` 등 3개) 기준 | 배포된 원격 서버 `nsmall-commerce` 도구(`products_get_live` 등 6개) 기준. `.github/directory/overrides/`로 덮어씀 |
 
 디렉터리 제출본 설정은 `.github/directory/listing.json`에 있습니다(원격 주소, 목록용 필드).
 로컬에서 미리 만들어 보려면:
@@ -81,8 +82,8 @@ claude plugin validate /tmp/dir-preview --profile directory --strict
    | 질문 | 답변 |
    |---|---|
    | 개인정보 수집 | 없음. 로그인과 사용자 정보가 없고 공개 편성표 데이터만 조회합니다. |
-   | 다른 곳으로 전송 | 원격 MCP 서버(`https://ai-mcp.nsmall.com/mcp`, NS홈쇼핑 운영)가 `mapi.nsmall.com`(NS홈쇼핑 편성표 API)을 호출합니다. 요청에는 날짜, 채널, 검색어만 들어갑니다. |
-   | 보관 | 저장하지 않습니다. 서버 메모리에 조회 결과를 1분간 캐시만 합니다. |
+   | 다른 곳으로 전송 | 원격 MCP 서버(`https://ai-mcp.nsmall.com/mcp`, NS홈쇼핑 운영)가 `mapi.nsmall.com`(NS홈쇼핑 편성표 API)을 호출합니다. 요청에는 날짜, 시각, 검색어, 상품코드만 들어갑니다. |
+   | 보관 | 저장하지 않습니다. (배포된 서버 `nsmall-commerce` 운영 담당에게 로그, 캐시 보관 방식을 확인한 뒤 답변을 맞춥니다.) |
    | 미성년자 사용 | 미성년자 대상 서비스가 아닙니다. |
 
 6. **Compliance**: 연락 메일 `nsai@nsmall.com`, 확인 항목 4개 동의

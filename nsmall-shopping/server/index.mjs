@@ -302,7 +302,7 @@ const TOOLS = [
 ];
 
 // ---------------------------------------------------------------- MCP / JSON-RPC
-const SERVER_INFO = { name: "nsmall", title: "NS홈쇼핑", version: "0.3.1" };
+const SERVER_INFO = { name: "nsmall", title: "NS홈쇼핑", version: "0.3.2" };
 const SUPPORTED = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 const ok = (id, result) => ({ jsonrpc: "2.0", id, result });

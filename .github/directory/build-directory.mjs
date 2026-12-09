@@ -7,10 +7,11 @@
  *   (Verified가 아닌 조직은 사용자 PC에서 실행되는 서버를 제출할 수 없음)
  * - plugin.json: network 등 디렉터리가 허용하지 않는 필드 삭제, 목록용 필드(privacyPolicyUrl) 추가
  *   (아이콘은 main에 있는 .claude-plugin/icon.png를 그대로 사용)
+ * - overrides/ 폴더의 파일(스킬, 커맨드)을 덮어씀: 원격 서버의 도구 이름에 맞춘 제출본 전용 안내
  * - README.md: <!-- local:start/end --> 구간 삭제, <!-- directory:start ... directory:end --> 구간 표시
  * 설정은 같은 폴더의 listing.json에 있습니다.
  */
-import { readFileSync, writeFileSync, rmSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, rmSync, existsSync, cpSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -43,7 +44,11 @@ for (const k of cfg.removeFromPluginJson) delete manifest[k];
 Object.assign(manifest, cfg.pluginJson);
 writeFileSync(pj, JSON.stringify(manifest, null, 2) + "\n");
 
-// 4) README
+// 4) 원격 서버 도구에 맞춘 스킬, 커맨드로 교체
+const overrides = join(here, "overrides");
+if (existsSync(overrides)) cpSync(overrides, pluginDir, { recursive: true });
+
+// 5) README
 const rp = join(pluginDir, "README.md");
 let readme = readFileSync(rp, "utf8");
 readme = readme
