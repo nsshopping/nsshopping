@@ -42,9 +42,12 @@ NS홈쇼핑(m.nsmall.com) 방송 편성표, 방송 상품 검색, 상품 가격�
 | 구성 요소 | 이름 | 설명 |
 |---|---|---|
 | MCP 서버 (원격) | `nsmall` | NS홈쇼핑이 운영하는 원격 서버(`https://ai-mcp.nsmall.com/mcp`)에 연결합니다. 설치할 것이 없습니다 |
-| 툴 | `get_broadcast_schedule` (방송 편성표 조회) | TV / TV Shop+ 편성표와 방송 상품 (날짜, 채널, 방송중, 시간대 필터) |
-| 툴 | `search_products` (상품 검색) | 어제~모레 방송 상품에서 키워드, 가격대로 검색 + m.nsmall.com 검색 링크 |
-| 툴 | `get_product_detail` (상품 상세 조회) | 상품코드로 판매가, 할인, 혜택, 방송 일정, 상세 링크 조회 |
+| 툴 | `products_get_live` (방송 중인 상품) | 지금 NS홈쇼핑 TV에서 방송 중인 상품과 판매가 |
+| 툴 | `products_get_next` (다음 방송 상품) | 다음 방송 상품과 방송 시작 시각 |
+| 툴 | `schedule_get_by_time` (시간대별 편성표) | 오늘~모레 원하는 시각의 편성 |
+| 툴 | `schedule_find_broadcast` (상품 방송 시간 찾기) | 상품 키워드로 3일 이내 방송 시간 검색 |
+| 툴 | `products_search` (상품 검색) | NS몰 상품을 키워드로 검색 (최대 10개) |
+| 툴 | `products_get_options` (상품 옵션 조회) | 상품 옵션별 가격과 품절 여부 |
 | 스킬 | `get-started` | 처음 쓰는 사용자에게 기능 소개 |
 | 스킬 | `nsmall-shopping-guide` | 툴 사용 규칙, URL 규칙, 공식 출처만 인용하는 규칙 |
 | 커맨드 | `/nsmall-shopping:schedule` | 예: `/nsmall-shopping:schedule 내일 저녁` |
@@ -65,12 +68,12 @@ Claude 플러그인 디렉터리(claude.ai/directory)에서 **NS홈쇼핑**을 �
 - "NS홈쇼핑 지금 뭐 팔아?"
 - "내일 저녁 NS홈쇼핑 TV 편성표 보여줘"
 - "NS홈쇼핑에서 10만원 이하 패딩 찾아줘"
-- "상품코드 36183443 자세히 알려줘"
+- "유산균 방송 언제 해?"
+- "그 상품 옵션 보여줘"
 
 ### 데이터 출처와 한계
 
 - 편성표와 방송 상품은 NS홈쇼핑 공개 편성표 API(`mapi.nsmall.com`, 인증 불필요)의 실데이터입니다.
-- 조회 요청은 NS홈쇼핑이 운영하는 원격 서버(`https://ai-mcp.nsmall.com/mcp`)를 거쳐 편성표 API로 전달됩니다. 요청에는 날짜, 채널, 검색어만 들어가며, 결과는 서버 메모리에 1분간 캐시만 하고 저장하지 않습니다.
-- 일반 상품 전체 검색 API는 공개되어 있지 않아, 방송 상품이 아닌 상품은 `https://m.nsmall.com/search/{검색어}` 링크로 안내합니다.
+- 조회 요청은 NS홈쇼핑이 운영하는 원격 서버(`https://ai-mcp.nsmall.com/mcp`)를 거쳐 편성표 API로 전달됩니다. 요청에는 날짜, 시각, 검색어, 상품코드만 들어가며 개인정보는 들어가지 않습니다.
 - N라이브는 편성 데이터가 없어 편성표 링크만 안내합니다.
 - 로그인, 주문, 결제, 배송 조회 기능은 없으며 개인정보를 수집하지 않습니다.
