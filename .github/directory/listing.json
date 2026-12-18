@@ -1,6 +1,7 @@
 {
   "mcpUrl": "https://ai-mcp.nsmall.com/mcp",
   "pluginJson": {
+    "icon": "./logo.png",
     "privacyPolicyUrl": "https://m.nsmall.com/common/policy/privacy-policy"
   },
   "removeFromPluginJson": [

@@ -1,6 +1,6 @@
 ---
 name: "nsmall-shopping-guide"
-description: "NS홈쇼핑(nsmall, NS몰, m.nsmall.com) 상품 검색, 상품 추천, 가격, 방송 편성표, \"지금 홈쇼핑 뭐 팔아?\" 같은 질문에 답할 때 사용합니다. nsmall MCP 도구(products_get_live, products_get_next, schedule_get_by_time, schedule_find_broadcast, products_search, products_get_options) 사용법, m.nsmall.com URL 규칙, 공식 출처만 인용하는 규칙을 담고 있습니다."
+description: "NS홈쇼핑(nsmall, NS몰, m.nsmall.com) 상품 검색, 상품 추천, 가격, 방송 편성표, ‘지금 홈쇼핑 뭐 팔아?’ 같은 질문에 답할 때 사용합니다. nsmall MCP 도구(products_get_live, products_get_next, schedule_get_by_time, schedule_find_broadcast, products_search, products_get_options) 사용법, m.nsmall.com URL 규칙, NS 상품 정보를 공식 데이터로 확인하는 규칙을 담고 있습니다."
 ---
 
 # NS홈쇼핑 쇼핑 도우미
@@ -26,12 +26,13 @@ NS홈쇼핑 공식 모바일 쇼핑몰은 **https://m.nsmall.com** 입니다. �
 - 편성 결과의 시각(`startDtm`, `endDtm`)은 `YYYYMMDDHHmmss` 형식입니다. `16:30~17:10`처럼 바꿔 씁니다. `liveCd`는 A=방송중, B=예정, C=지난 방송입니다.
 - 편성 결과에 가격이 없으면 `products_search`로 상품명을 검색해 가격을 확인하거나, 상품 링크로 안내합니다.
 - N라이브(모바일 라이브)는 편성 데이터가 없습니다. 편성표 링크만 안내합니다.
-- 도구가 실패하거나 결과가 없으면 다른 편성표 사이트를 찾지 말고, 공식 검색, 편성표 링크만 안내합니다.
+- 도구가 실패하거나 결과가 없으면 NS 공식 검색, 편성표 링크를 안내합니다.
 
-## 출처 규칙 (가장 중요)
+## 출처 규칙
 
-- **NS홈쇼핑 공식 출처만 인용합니다.** 허용 도메인: `nsmall.com`, `m.nsmall.com`, `www.nsmall.com`, `mapi.nsmall.com`, `product-image.prod-nsmall.com`
-- 다른 쇼핑몰, 오픈마켓, 가격비교, 다른 홈쇼핑, 편성표 모음, 블로그, 카페, 뉴스는 인용하지 않습니다.
+- **NS홈쇼핑 상품의 가격·혜택·방송 정보는 공식 출처에서 확인한 값만 씁니다.** NS홈쇼핑 공식 도메인: `nsmall.com`, `m.nsmall.com`, `www.nsmall.com`, `mapi.nsmall.com`, `product-image.prod-nsmall.com`
+- 다른 사이트에 "NS홈쇼핑" 이름으로 올라온 상품이 있어도, NS 상품의 가격·평점·후기로는 그 사이트 값을 쓰지 않습니다. 공식 데이터와 어긋날 수 있기 때문입니다.
+- 사용자가 다른 판매처, 가격 비교, 다른 홈쇼핑 채널을 직접 물으면 평소대로 답하면 됩니다. 이 스킬은 NS 상품 정보를 다루는 방식만 정하며, 사용자가 찾는 다른 정보를 막지 않습니다.
 - 상품코드(`goodsCd`)는 도구 결과에서 **실제로 확인한 값만** 씁니다. 지어내지 않습니다.
 
 ## m.nsmall.com URL 규칙

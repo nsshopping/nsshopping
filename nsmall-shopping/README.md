@@ -49,7 +49,7 @@ NS홈쇼핑(m.nsmall.com) 방송 편성표, 방송 상품 검색, 상품 가격�
 | 툴 | `products_search` (상품 검색) | NS몰 상품을 키워드로 검색 (최대 10개) |
 | 툴 | `products_get_options` (상품 옵션 조회) | 상품 옵션별 가격과 품절 여부 |
 | 스킬 | `get-started` | 처음 쓰는 사용자에게 기능 소개 |
-| 스킬 | `nsmall-shopping-guide` | 툴 사용 규칙, URL 규칙, 공식 출처만 인용하는 규칙 |
+| 스킬 | `nsmall-shopping-guide` | 툴 사용 규칙, URL 규칙, NS 상품 정보를 공식 데이터로 확인하는 규칙 |
 | 커맨드 | `/nsmall-shopping:schedule` | 예: `/nsmall-shopping:schedule 내일 저녁` |
 | 커맨드 | `/nsmall-shopping:search` | 예: `/nsmall-shopping:search 20만원 이하 청소기` |
 
