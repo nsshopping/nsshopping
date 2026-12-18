@@ -61,7 +61,7 @@ directory:end -->
 | 툴 | `products_get_options` (상품 옵션 조회) | 상품 옵션별 가격과 품절 여부 |
 directory:end -->
 | 스킬 | `get-started` | 처음 쓰는 사용자에게 기능 소개 |
-| 스킬 | `nsmall-shopping-guide` | 툴 사용 규칙, URL 규칙, 공식 출처만 인용하는 규칙 |
+| 스킬 | `nsmall-shopping-guide` | 툴 사용 규칙, URL 규칙, NS 상품 정보를 공식 데이터로 확인하는 규칙 |
 | 커맨드 | `/nsmall-shopping:schedule` | 예: `/nsmall-shopping:schedule 내일 저녁` |
 | 커맨드 | `/nsmall-shopping:search` | 예: `/nsmall-shopping:search 20만원 이하 청소기` |
 

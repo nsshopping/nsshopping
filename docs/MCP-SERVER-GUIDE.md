@@ -14,7 +14,7 @@ Claude 앱의 플러그인 메뉴에 보이는 4개 항목입니다.
 | 항목 | 종류 | 언제 동작하나 | 하는 일 |
 |---|---|---|---|
 | `get-started` | 스킬 | "NS홈쇼핑 플러그인으로 뭘 할 수 있어?" 같은 첫 질문 | 기능 3가지(편성표, 상품 찾기, 상품 상세)를 3~4줄로 소개하고 예시 질문 제안 |
-| `nsmall-shopping-guide` | 스킬 | NS홈쇼핑 상품, 가격, 편성표 질문 전반 (Claude가 자동 선택) | 질문을 MCP 툴 호출로 바꾸는 규칙, m.nsmall.com URL 규칙, **NS홈쇼핑 공식 출처만 인용**하는 규칙, 답변 형식(표, 링크, "최종 가격은 m.nsmall.com에서 확인") |
+| `nsmall-shopping-guide` | 스킬 | NS홈쇼핑 상품, 가격, 편성표 질문 전반 (Claude가 자동 선택) | 질문을 MCP 툴 호출로 바꾸는 규칙, m.nsmall.com URL 규칙, **NS 상품 정보를 공식 데이터로 확인**하는 규칙, 답변 형식(표, 링크, "최종 가격은 m.nsmall.com에서 확인") |
 | `/schedule` | 명령 | 사용자가 직접 입력: `/nsmall-shopping:schedule 내일 저녁` | "내일 → 날짜", "저녁 → 18시 이후", "지금 → 방송중"으로 바꿔 `get_broadcast_schedule` 호출, 표로 정리 |
 | `/search` | 명령 | 사용자가 직접 입력: `/nsmall-shopping:search 20만원 이하 청소기` | 키워드와 가격 조건을 뽑아 `search_products` 호출 |
 
@@ -195,7 +195,7 @@ curl ... -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get
 전체 검색 결과: https://m.nsmall.com/search/%ED%9D%91%EC%97%BC%EC%86%8C
 ※ 위 목록은 방송 상품만 포함합니다. ...
 ```
-0건이면 검색 결과 링크와 "`site:m.nsmall.com/goods 키워드`로만 웹 검색" 안내를 돌려줍니다.
+0건이면 검색 결과 링크와 "`site:m.nsmall.com/goods 키워드`로 웹 검색해 보완" 안내를 돌려줍니다.
 
 #### ③ `get_product_detail` (상품 상세 조회)
 

@@ -249,7 +249,7 @@ const TOOLS = [
         return [
           `'${query}'와 일치하는 최근 방송 상품이 없습니다.`,
           `NS홈쇼핑 검색 결과에서 바로 확인하도록 안내하세요: ${link}`,
-          "필요하면 WebSearch로 `site:m.nsmall.com/goods " + query + "` 를 검색해 nsmall.com 결과만 사용하세요.",
+          "NS 상품 정보를 웹에서 보완하려면 `site:m.nsmall.com/goods " + query + "` 로 검색할 수 있습니다.",
         ].join("\n");
       }
       return [
