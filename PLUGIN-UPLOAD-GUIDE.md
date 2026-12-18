@@ -17,7 +17,7 @@
 | MCP 서버 | 로컬: 사용자 PC에서 `server/index.mjs` 실행 | **원격**: `https://ai-mcp.nsmall.com/mcp` |
 | `server/` 폴더 | 있음 | 없음 |
 | `plugin.json`의 `network` | 없음 | 없음 |
-| 목록 아이콘 `.claude-plugin/icon.png` | 있음 | 있음 (`icon` 필드 없이 기본 위치 사용) |
+| 목록 아이콘 | `.claude-plugin/icon.png` (기본 위치) | `plugin.json`의 `"icon": "./logo.png"` (플러그인 폴더의 `logo.png`) |
 | `privacyPolicyUrl` | 없음 (Claude 앱이 모르는 키로 경고하기 때문) | 있음 (디렉터리가 인식하는 목록용 필드는 이것뿐이라 다른 URL 필드는 넣지 않음) |
 | README | 로컬 설치 안내 | 원격 서버 안내 |
 | 스킬, 커맨드 | 로컬 서버 도구(`get_broadcast_schedule` 등 3개) 기준 | 배포된 원격 서버 `nsmall-commerce` 도구(`products_get_live` 등 6개) 기준. `.github/directory/overrides/`로 덮어씀 |
@@ -72,7 +72,7 @@ claude plugin validate /tmp/dir-preview --profile directory --strict
    | 목록 항목 | 값 |
    |---|---|
    | 이름 | NS홈쇼핑 (`displayName`) |
-   | 로고 | NS 로고 (`.claude-plugin/icon.png`) |
+   | 로고 | NS 로고 (`icon: ./logo.png`). 아이콘은 따로 리뷰되며, 기한 안에 리뷰되지 않으면 "Expired"로 이미지가 지워짐 → 새 버전을 push해 다시 가져오게 하거나 화면에서 `logo.png`를 직접 올림 |
    | 제작 | NS Shopping (`author.name`) |
    | 한 줄 소개 | NS홈쇼핑에서 제공하는 상품을 손쉽게 볼 수 있습니다. |
    | 상세설명 | README 맨 앞 문구 |
